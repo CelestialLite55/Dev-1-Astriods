@@ -21,15 +21,12 @@ public class GameOverUI : MonoBehaviour
     void Start()
     {
         ship = FindFirstObjectByType<SpaceShip>();
-        gameObject.SetActive(false);
-        //Hide();
+        //HideFlags();
     }
 
     public void Show(bool celebrateHIScore)
     {
         ScorePanel.SetActive(true);
-        Celebrate.SetActive(celebrateHIScore);
-        HiScoreTextBox.enabled = true; 
     }
 
     public void Hide()
@@ -37,14 +34,9 @@ public class GameOverUI : MonoBehaviour
         ScorePanel.SetActive(false);
     }
 
-
     // Update is called once per frame
     void Update()
     {
-        if (ship != null)
-        {
-            ScoreTextBox.text = ship.Score.ToString();
-            HiScoreTextBox.text = ship.GetHighScore().ToString();
-        }
+        
     }
 }
